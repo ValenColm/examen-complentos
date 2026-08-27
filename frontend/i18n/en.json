@@ -1,0 +1,54 @@
+{
+  "login": {
+    "title": "Riwi — Messaging Platform",
+    "subtitle": "Sign in to continue",
+    "email": "Email address",
+    "password": "Password",
+    "submit": "Sign in",
+    "error_empty": "Please enter your email and password.",
+    "error_invalid": "Incorrect email or password.",
+    "error_server": "Server error. Please try again."
+  },
+  "sidebar": {
+    "channels": "Channels",
+    "no_channels": "No channels available",
+    "profile": "Profile",
+    "logout": "Sign out",
+    "online": "Online"
+  },
+  "chat": {
+    "select_channel": "Select a channel to start chatting",
+    "placeholder": "Type a message…",
+    "send": "Send",
+    "load_more": "Load earlier messages",
+    "loading": "Loading messages…",
+    "empty": "No messages yet in this channel",
+    "error": "Error loading messages",
+    "status_pending": "Sending…",
+    "status_sent": "Sent",
+    "status_failed": "Failed to send",
+    "deleted": "[Message deleted]",
+    "edit": "Edit",
+    "delete": "Delete",
+    "connected": "Connected",
+    "reconnecting": "Reconnecting…"
+  },
+  "copilot": {
+    "title": "AI Copilot",
+    "placeholder": "Ask the copilot something…",
+    "send": "Ask",
+    "empty": "Ask a question about your conversations.",
+    "loading": "Thinking…",
+    "error": "Could not get a response. Please try again.",
+    "source": "Source"
+  },
+  "profile": {
+    "title": "Your Profile",
+    "username": "Username",
+    "email": "Email",
+    "role": "Role",
+    "member_since": "Member since",
+    "admin": "Administrator",
+    "member": "Member"
+  }
+}

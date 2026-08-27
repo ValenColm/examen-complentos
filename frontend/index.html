@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Riwi — Plataforma de mensajería segura con copiloto IA">
+  <title>Riwi — Mensajería Segura</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       LOGIN PAGE
+       ═══════════════════════════════════════════════════════════ -->
+  <div id="login-page">
+    <form class="login-card" id="login-form" autocomplete="off">
+      <h1 data-i18n="login.title">Riwi — Plataforma de mensajería</h1>
+      <p data-i18n="login.subtitle">Inicia sesión para continuar</p>
+
+      <div id="login-error" class="login-error"></div>
+
+      <div class="form-group">
+        <label for="login-email" data-i18n="login.email">Correo electrónico</label>
+        <input type="email" id="login-email" data-i18n="login.email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="login-password" data-i18n="login.password">Contraseña</label>
+        <input type="password" id="login-password" data-i18n="login.password" required>
+      </div>
+
+      <button type="submit" class="btn-primary" id="login-btn" data-i18n="login.submit">
+        Iniciar sesión
+      </button>
+    </form>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       APP PAGE (3 zonas: sidebar / chat / copilot)
+       ═══════════════════════════════════════════════════════════ -->
+  <div id="app-page">
+
+    <!-- ── Sidebar ────────────────────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Riwi</h2>
+        <button class="lang-toggle" id="lang-toggle">ES</button>
+      </div>
+
+      <div class="channels-section">
+        <h3 data-i18n="sidebar.channels">Canales</h3>
+        <ul id="channels-list"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar" id="profile-btn">
+          <span id="user-avatar-letter">?</span>
+        </div>
+        <div class="user-info">
+          <div class="name" id="user-display-name">—</div>
+          <div class="status"><span data-i18n="sidebar.online">En línea</span></div>
+        </div>
+        <button class="btn-logout" id="logout-btn" title="Cerrar sesión">⏻</button>
+      </div>
+    </aside>
+
+    <!-- ── Chat area ──────────────────────────────────────────── -->
+    <main class="chat-area">
+      <div class="chat-header">
+        <h2 id="chat-channel-name"># —</h2>
+        <span id="ws-status" class="ws-status"></span>
+      </div>
+
+      <!-- State screens (loading / empty / error) -->
+      <div id="chat-state" style="display:flex;">
+        <div class="state-screen">
+          <div class="icon">💬</div>
+          <div class="text" data-i18n="chat.select_channel">Selecciona un canal para comenzar a chatear</div>
+        </div>
+      </div>
+
+      <!-- Load more button -->
+      <button id="load-more-btn" class="load-more-btn" style="display:none;" data-i18n="chat.load_more">
+        Cargar mensajes anteriores
+      </button>
+
+      <!-- Messages -->
+      <div id="messages" class="messages-container" style="display:none;"></div>
+
+      <!-- Input bar -->
+      <div class="chat-input-bar" id="chat-input-bar" style="display:none;">
+        <input type="text" id="msg-input" data-i18n="chat.placeholder" placeholder="Escribe un mensaje…">
+        <button class="btn-send" id="send-btn" data-i18n="chat.send">Enviar</button>
+      </div>
+    </main>
+
+    <!-- ── Copilot panel ──────────────────────────────────────── -->
+    <aside class="copilot-panel">
+      <div class="copilot-header">
+        <div class="bot-avatar">🤖</div>
+        <h2 data-i18n="copilot.title">Copiloto IA</h2>
+      </div>
+
+      <div id="copilot-messages" class="copilot-messages">
+        <div class="copilot-msg bot" data-i18n="copilot.empty">
+          Haz una pregunta sobre tus conversaciones.
+        </div>
+      </div>
+
+      <div class="copilot-input-bar">
+        <input type="text" id="copilot-input" data-i18n="copilot.placeholder" placeholder="Pregúntale algo al copiloto…">
+        <button class="btn-copilot-send" id="copilot-send-btn" data-i18n="copilot.send">Preguntar</button>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PROFILE MODAL
+       ═══════════════════════════════════════════════════════════ -->
+  <div id="profile-modal" class="profile-modal">
+    <div class="profile-card">
+      <div class="avatar-lg"><span id="profile-avatar-letter">?</span></div>
+      <h2 id="profile-fullname">—</h2>
+
+      <div class="profile-field">
+        <span class="label" data-i18n="profile.username">Usuario</span>
+        <span class="value" id="profile-username-val">—</span>
+      </div>
+      <div class="profile-field">
+        <span class="label" data-i18n="profile.email">Correo</span>
+        <span class="value" id="profile-email-val">—</span>
+      </div>
+      <div class="profile-field">
+        <span class="label" data-i18n="profile.role">Rol</span>
+        <span class="value" id="profile-role-val">—</span>
+      </div>
+      <div class="profile-field">
+        <span class="label" data-i18n="profile.member_since">Miembro desde</span>
+        <span class="value" id="profile-since-val">—</span>
+      </div>
+
+      <button class="btn-close-profile" id="profile-close">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/i18n.js?v=3"></script>
+  <script src="/js/api.js?v=3"></script>
+  <script src="/js/websocket.js?v=3"></script>
+  <script src="/js/app.js?v=3"></script>
+</body>
+</html>

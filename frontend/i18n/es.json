@@ -1,0 +1,54 @@
+{
+  "login": {
+    "title": "Riwi — Plataforma de mensajería",
+    "subtitle": "Inicia sesión para continuar",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "submit": "Iniciar sesión",
+    "error_empty": "Por favor ingresa tu correo y contraseña.",
+    "error_invalid": "Correo o contraseña incorrectos.",
+    "error_server": "Error de servidor. Intenta de nuevo."
+  },
+  "sidebar": {
+    "channels": "Canales",
+    "no_channels": "Sin canales disponibles",
+    "profile": "Perfil",
+    "logout": "Cerrar sesión",
+    "online": "En línea"
+  },
+  "chat": {
+    "select_channel": "Selecciona un canal para comenzar a chatear",
+    "placeholder": "Escribe un mensaje…",
+    "send": "Enviar",
+    "load_more": "Cargar mensajes anteriores",
+    "loading": "Cargando mensajes…",
+    "empty": "Aún no hay mensajes en este canal",
+    "error": "Error al cargar mensajes",
+    "status_pending": "Enviando…",
+    "status_sent": "Enviado",
+    "status_failed": "Error al enviar",
+    "deleted": "[Mensaje eliminado]",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "connected": "Conectado",
+    "reconnecting": "Reconectando…"
+  },
+  "copilot": {
+    "title": "Copiloto IA",
+    "placeholder": "Pregúntale algo al copiloto…",
+    "send": "Preguntar",
+    "empty": "Haz una pregunta sobre tus conversaciones.",
+    "loading": "Pensando…",
+    "error": "No pude obtener una respuesta. Intenta de nuevo.",
+    "source": "Fuente"
+  },
+  "profile": {
+    "title": "Tu perfil",
+    "username": "Usuario",
+    "email": "Correo",
+    "role": "Rol",
+    "member_since": "Miembro desde",
+    "admin": "Administrador",
+    "member": "Miembro"
+  }
+}

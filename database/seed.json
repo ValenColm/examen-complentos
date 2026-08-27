@@ -1,0 +1,329 @@
+{
+  "_metadata": {
+    "description": "Corpus de datos semilla para la plataforma de mensajería segura de Riwi Co. S.A.S.",
+    "version": "1.0",
+    "generated_at": "2026-08-27T12:00:00Z",
+    "entities": ["rw_users", "rw_channels", "rw_channel_members", "rw_messages", "rw_refresh_tokens", "rw_message_embeddings", "rw_copilot_usage"],
+    "business_rules_represented": [
+      "Un usuario solo puede acceder a canales donde tiene membresía",
+      "Los mensajes tienen estados: pending, sent, failed",
+      "No se permite borrado físico de mensajes (eliminación lógica con rw_is_deleted)",
+      "El copiloto solo accede a mensajes de canales donde el usuario es miembro",
+      "Las contraseñas se almacenan como hash, nunca en texto plano",
+      "Los refresh tokens se rotan e invalidan al generar uno nuevo"
+    ]
+  },
+
+  "rw_users": [
+    {
+      "rw_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "rw_email": "carlos.mendez@riwi.co",
+      "rw_username": "cmendez",
+      "rw_password_hash": "$2b$12$LJ3m5Z1QX8Kv9Z0yZ1Z2ZOhashed_password_carlos",
+      "rw_full_name": "Carlos Méndez",
+      "rw_role": "admin",
+      "rw_is_active": true,
+      "rw_created_at": "2026-01-15T08:00:00Z",
+      "rw_updated_at": "2026-01-15T08:00:00Z"
+    },
+    {
+      "rw_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "rw_email": "laura.garcia@riwi.co",
+      "rw_username": "lgarcia",
+      "rw_password_hash": "$2b$12$AB3m5Z1QX8Kv9Z0yZ1Z2ZOhashed_password_laura",
+      "rw_full_name": "Laura García",
+      "rw_role": "member",
+      "rw_is_active": true,
+      "rw_created_at": "2026-01-16T09:30:00Z",
+      "rw_updated_at": "2026-01-16T09:30:00Z"
+    },
+    {
+      "rw_id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+      "rw_email": "andres.lopez@riwi.co",
+      "rw_username": "alopez",
+      "rw_password_hash": "$2b$12$CD3m5Z1QX8Kv9Z0yZ1Z2ZOhashed_password_andres",
+      "rw_full_name": "Andrés López",
+      "rw_role": "member",
+      "rw_is_active": true,
+      "rw_created_at": "2026-02-01T10:00:00Z",
+      "rw_updated_at": "2026-02-01T10:00:00Z"
+    },
+    {
+      "rw_id": "d4e5f6a7-b8c9-0123-defa-234567890123",
+      "rw_email": "maria.rodriguez@riwi.co",
+      "rw_username": "mrodriguez",
+      "rw_password_hash": "$2b$12$EF3m5Z1QX8Kv9Z0yZ1Z2ZOhashed_password_maria",
+      "rw_full_name": "María Rodríguez",
+      "rw_role": "member",
+      "rw_is_active": false,
+      "rw_created_at": "2026-02-10T11:00:00Z",
+      "rw_updated_at": "2026-06-15T14:00:00Z"
+    }
+  ],
+
+  "rw_channels": [
+    {
+      "rw_id": "ch-11111111-1111-1111-1111-111111111111",
+      "rw_name": "general",
+      "rw_description": "Canal general de la empresa para anuncios y comunicación abierta.",
+      "rw_is_private": false,
+      "rw_created_by": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "rw_created_at": "2026-01-15T08:30:00Z",
+      "rw_updated_at": "2026-01-15T08:30:00Z"
+    },
+    {
+      "rw_id": "ch-22222222-2222-2222-2222-222222222222",
+      "rw_name": "desarrollo",
+      "rw_description": "Canal privado del equipo de desarrollo.",
+      "rw_is_private": true,
+      "rw_created_by": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "rw_created_at": "2026-01-20T09:00:00Z",
+      "rw_updated_at": "2026-01-20T09:00:00Z"
+    },
+    {
+      "rw_id": "ch-33333333-3333-3333-3333-333333333333",
+      "rw_name": "recursos-humanos",
+      "rw_description": "Canal privado de recursos humanos. Información confidencial.",
+      "rw_is_private": true,
+      "rw_created_by": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "rw_created_at": "2026-02-05T10:00:00Z",
+      "rw_updated_at": "2026-02-05T10:00:00Z"
+    }
+  ],
+
+  "rw_channel_members": [
+    {
+      "rw_id": "cm-11111111-aaaa-1111-aaaa-111111111111",
+      "rw_user_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "rw_channel_id": "ch-11111111-1111-1111-1111-111111111111",
+      "rw_role": "admin",
+      "rw_joined_at": "2026-01-15T08:30:00Z",
+      "_comment": "Carlos es admin del canal general"
+    },
+    {
+      "rw_id": "cm-22222222-aaaa-2222-aaaa-222222222222",
+      "rw_user_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "rw_channel_id": "ch-11111111-1111-1111-1111-111111111111",
+      "rw_role": "member",
+      "rw_joined_at": "2026-01-16T09:35:00Z",
+      "_comment": "Laura es miembro del canal general"
+    },
+    {
+      "rw_id": "cm-33333333-aaaa-3333-aaaa-333333333333",
+      "rw_user_id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+      "rw_channel_id": "ch-11111111-1111-1111-1111-111111111111",
+      "rw_role": "member",
+      "rw_joined_at": "2026-02-01T10:05:00Z",
+      "_comment": "Andrés es miembro del canal general"
+    },
+    {
+      "rw_id": "cm-44444444-aaaa-4444-aaaa-444444444444",
+      "rw_user_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "rw_channel_id": "ch-22222222-2222-2222-2222-222222222222",
+      "rw_role": "admin",
+      "rw_joined_at": "2026-01-20T09:00:00Z",
+      "_comment": "Carlos es admin del canal desarrollo"
+    },
+    {
+      "rw_id": "cm-55555555-aaaa-5555-aaaa-555555555555",
+      "rw_user_id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+      "rw_channel_id": "ch-22222222-2222-2222-2222-222222222222",
+      "rw_role": "member",
+      "rw_joined_at": "2026-02-01T10:10:00Z",
+      "_comment": "Andrés es miembro del canal desarrollo"
+    },
+    {
+      "rw_id": "cm-66666666-aaaa-6666-aaaa-666666666666",
+      "rw_user_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "rw_channel_id": "ch-33333333-3333-3333-3333-333333333333",
+      "rw_role": "admin",
+      "rw_joined_at": "2026-02-05T10:00:00Z",
+      "_comment": "Laura es admin del canal recursos-humanos"
+    },
+    {
+      "rw_id": "cm-77777777-aaaa-7777-aaaa-777777777777",
+      "rw_user_id": "d4e5f6a7-b8c9-0123-defa-234567890123",
+      "rw_channel_id": "ch-33333333-3333-3333-3333-333333333333",
+      "rw_role": "member",
+      "rw_joined_at": "2026-02-10T11:05:00Z",
+      "_comment": "María es miembro del canal recursos-humanos (usuario inactivo)"
+    }
+  ],
+
+  "_membership_matrix": {
+    "_description": "Matriz de acceso para verificar RLS. ✅ = tiene acceso, ❌ = NO tiene acceso.",
+    "carlos (admin)":  { "general": "✅", "desarrollo": "✅", "recursos-humanos": "❌" },
+    "laura (member)":  { "general": "✅", "desarrollo": "❌", "recursos-humanos": "✅" },
+    "andres (member)": { "general": "✅", "desarrollo": "✅", "recursos-humanos": "❌" },
+    "maria (inactive)":{ "general": "❌", "desarrollo": "❌", "recursos-humanos": "✅" }
+  },
+
+  "rw_messages": [
+    {
+      "rw_id": "msg-11111111-1111-1111-1111-111111111111",
+      "rw_channel_id": "ch-11111111-1111-1111-1111-111111111111",
+      "rw_sender_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "rw_content": "¡Bienvenidos al canal general! Este es el espacio para anuncios importantes de Riwi.",
+      "rw_status": "sent",
+      "rw_is_deleted": false,
+      "rw_edited_at": null,
+      "rw_created_at": "2026-01-15T08:35:00Z",
+      "rw_updated_at": "2026-01-15T08:35:00Z",
+      "_comment": "Mensaje normal enviado exitosamente"
+    },
+    {
+      "rw_id": "msg-22222222-2222-2222-2222-222222222222",
+      "rw_channel_id": "ch-11111111-1111-1111-1111-111111111111",
+      "rw_sender_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "rw_content": "Gracias Carlos, encantada de estar aquí.",
+      "rw_status": "sent",
+      "rw_is_deleted": false,
+      "rw_edited_at": null,
+      "rw_created_at": "2026-01-16T09:40:00Z",
+      "rw_updated_at": "2026-01-16T09:40:00Z",
+      "_comment": "Respuesta normal"
+    },
+    {
+      "rw_id": "msg-33333333-3333-3333-3333-333333333333",
+      "rw_channel_id": "ch-22222222-2222-2222-2222-222222222222",
+      "rw_sender_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "rw_content": "El deploy a producción está programado para el viernes a las 6pm.",
+      "rw_status": "sent",
+      "rw_is_deleted": false,
+      "rw_edited_at": null,
+      "rw_created_at": "2026-02-10T14:00:00Z",
+      "rw_updated_at": "2026-02-10T14:00:00Z",
+      "_comment": "Mensaje en canal privado 'desarrollo'. Laura NO debe poder verlo (no es miembro)"
+    },
+    {
+      "rw_id": "msg-44444444-4444-4444-4444-444444444444",
+      "rw_channel_id": "ch-22222222-2222-2222-2222-222222222222",
+      "rw_sender_id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+      "rw_content": "Entendido, prepararé el ambiente de staging antes del jueves.",
+      "rw_status": "sent",
+      "rw_is_deleted": false,
+      "rw_edited_at": null,
+      "rw_created_at": "2026-02-10T14:15:00Z",
+      "rw_updated_at": "2026-02-10T14:15:00Z",
+      "_comment": "Respuesta de Andrés en canal desarrollo"
+    },
+    {
+      "rw_id": "msg-55555555-5555-5555-5555-555555555555",
+      "rw_channel_id": "ch-33333333-3333-3333-3333-333333333333",
+      "rw_sender_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "rw_content": "Recordatorio: las evaluaciones de desempeño se entregan el 28 de febrero.",
+      "rw_status": "sent",
+      "rw_is_deleted": false,
+      "rw_edited_at": null,
+      "rw_created_at": "2026-02-15T10:00:00Z",
+      "rw_updated_at": "2026-02-15T10:00:00Z",
+      "_comment": "Mensaje en canal recursos-humanos. Carlos y Andrés NO deben poder verlo"
+    },
+    {
+      "rw_id": "msg-66666666-6666-6666-6666-666666666666",
+      "rw_channel_id": "ch-11111111-1111-1111-1111-111111111111",
+      "rw_sender_id": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+      "rw_content": "Este mensaje fue editado para corregir un error.",
+      "rw_status": "sent",
+      "rw_is_deleted": false,
+      "rw_edited_at": "2026-02-20T11:30:00Z",
+      "rw_created_at": "2026-02-20T11:00:00Z",
+      "rw_updated_at": "2026-02-20T11:30:00Z",
+      "_comment": "Mensaje EDITADO: rw_edited_at no es null, demuestra la regla de edición"
+    },
+    {
+      "rw_id": "msg-77777777-7777-7777-7777-777777777777",
+      "rw_channel_id": "ch-11111111-1111-1111-1111-111111111111",
+      "rw_sender_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "rw_content": "Este mensaje fue eliminado por el usuario.",
+      "rw_status": "sent",
+      "rw_is_deleted": true,
+      "rw_edited_at": null,
+      "rw_created_at": "2026-02-21T09:00:00Z",
+      "rw_updated_at": "2026-02-21T09:10:00Z",
+      "_comment": "Mensaje ELIMINADO LÓGICAMENTE: rw_is_deleted = true, el contenido se preserva en BD"
+    },
+    {
+      "rw_id": "msg-88888888-8888-8888-8888-888888888888",
+      "rw_channel_id": "ch-11111111-1111-1111-1111-111111111111",
+      "rw_sender_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "rw_content": "Este mensaje no pudo ser entregado por un error de red.",
+      "rw_status": "failed",
+      "rw_is_deleted": false,
+      "rw_edited_at": null,
+      "rw_created_at": "2026-03-01T15:00:00Z",
+      "rw_updated_at": "2026-03-01T15:00:05Z",
+      "_comment": "Mensaje con estado FAILED: demuestra el ciclo pending → failed"
+    },
+    {
+      "rw_id": "msg-99999999-9999-9999-9999-999999999999",
+      "rw_channel_id": "ch-22222222-2222-2222-2222-222222222222",
+      "rw_sender_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "rw_content": "¿Alguien puede revisar el pull request #42 antes de mañana?",
+      "rw_status": "pending",
+      "rw_is_deleted": false,
+      "rw_edited_at": null,
+      "rw_created_at": "2026-03-05T16:00:00Z",
+      "rw_updated_at": "2026-03-05T16:00:00Z",
+      "_comment": "Mensaje con estado PENDING: aún no confirmado como enviado"
+    }
+  ],
+
+  "rw_copilot_usage": [
+    {
+      "rw_id": "cu-11111111-1111-1111-1111-111111111111",
+      "rw_user_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "rw_query": "¿Cuándo es el deploy a producción?",
+      "rw_response": "Según un mensaje de Carlos en el canal desarrollo, el deploy está programado para el viernes a las 6pm. [Fuente: msg-33333333]",
+      "rw_tokens_used": 150,
+      "rw_created_at": "2026-03-06T10:00:00Z",
+      "_comment": "Carlos pregunta sobre su propio canal (desarrollo). El copiloto SÍ puede responder."
+    },
+    {
+      "rw_id": "cu-22222222-2222-2222-2222-222222222222",
+      "rw_user_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "rw_query": "¿Cuándo es el deploy a producción?",
+      "rw_response": "No tengo acceso a información sobre deployments en tus canales autorizados.",
+      "rw_tokens_used": 80,
+      "rw_created_at": "2026-03-06T10:05:00Z",
+      "_comment": "Laura pregunta lo mismo pero NO es miembro de 'desarrollo'. El copiloto NIEGA correctamente."
+    },
+    {
+      "rw_id": "cu-33333333-3333-3333-3333-333333333333",
+      "rw_user_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "rw_query": "¿Cuándo son las evaluaciones de desempeño?",
+      "rw_response": "Las evaluaciones de desempeño se entregan el 28 de febrero, según un mensaje en el canal recursos-humanos. [Fuente: msg-55555555]",
+      "rw_tokens_used": 120,
+      "rw_created_at": "2026-03-06T10:10:00Z",
+      "_comment": "Laura SÍ es miembro de recursos-humanos, el copiloto responde con la fuente."
+    }
+  ],
+
+  "_rls_test_scenarios": {
+    "_description": "Escenarios que deben validarse con RLS activo para confirmar la seguridad.",
+    "scenario_1": {
+      "actor": "laura (b2c3d4e5...)",
+      "action": "SELECT * FROM rw_messages WHERE rw_channel_id = 'ch-22222222...' (desarrollo)",
+      "expected_result": "0 filas — Laura NO es miembro de desarrollo",
+      "rule_tested": "RLS en rw_messages filtra por membresía"
+    },
+    "scenario_2": {
+      "actor": "carlos (a1b2c3d4...)",
+      "action": "SELECT * FROM rw_messages WHERE rw_channel_id = 'ch-33333333...' (recursos-humanos)",
+      "expected_result": "0 filas — Carlos NO es miembro de recursos-humanos",
+      "rule_tested": "RLS en rw_messages filtra por membresía"
+    },
+    "scenario_3": {
+      "actor": "andres (c3d4e5f6...)",
+      "action": "SELECT * FROM rw_channels",
+      "expected_result": "2 filas — general y desarrollo (no recursos-humanos)",
+      "rule_tested": "RLS en rw_channels filtra canales visibles"
+    },
+    "scenario_4": {
+      "actor": "carlos (a1b2c3d4...)",
+      "action": "Copilot query: ¿Cuándo son las evaluaciones?",
+      "expected_result": "Negativa — Carlos no tiene acceso al canal recursos-humanos",
+      "rule_tested": "RAG respeta membresía del actor"
+    }
+  }
+}
