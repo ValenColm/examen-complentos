@@ -39,6 +39,7 @@ class MessageInDB(MessageBase):
     id: UUID
     channel_id: UUID
     sender_id: UUID
+    sender_name: Optional[str] = None
     status: str
     is_deleted: bool
     edited_at: Optional[datetime]

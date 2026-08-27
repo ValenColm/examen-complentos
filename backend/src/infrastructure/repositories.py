@@ -21,20 +21,22 @@ class MessageRepository:
             "SELECT * FROM rw_get_channel_messages($1, $2, $3, $4)",
             channel_id, limit, cursor_created_at, cursor_id
         )
-        return [
-            {
+        res = []
+        for rec in records:
+            r = dict(rec)
+            res.append({
                 "id": r["rw_id"],
                 "channel_id": r["rw_channel_id"],
                 "sender_id": r["rw_sender_id"],
+                "sender_name": r.get("rw_sender_name"),
                 "content": r["rw_content"],
                 "status": r["rw_status"],
                 "is_deleted": r["rw_is_deleted"],
                 "edited_at": r["rw_edited_at"],
                 "created_at": r["rw_created_at"],
                 "updated_at": r["rw_updated_at"]
-            }
-            for r in records
-        ]
+            })
+        return res
         
     async def create_message(self, channel_id: str, content: str) -> Dict[str, Any]:
         r = await self.db.fetchrow(

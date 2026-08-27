@@ -241,6 +241,8 @@ $$;
 -- FUNCIÓN 4 (Consulta 1): Historial de mensajes con keyset pagination
 -- Sin OFFSET. Cursor compuesto (rw_created_at, rw_id).
 -- ============================================================
+DROP FUNCTION IF EXISTS rw_get_channel_messages(UUID, INT, TIMESTAMPTZ, UUID);
+
 CREATE OR REPLACE FUNCTION rw_get_channel_messages(
     p_channel_id       UUID,
     p_limit            INT          DEFAULT 50,
@@ -256,10 +258,12 @@ RETURNS TABLE (
     rw_is_deleted  BOOLEAN,
     rw_edited_at   TIMESTAMPTZ,
     rw_created_at  TIMESTAMPTZ,
-    rw_updated_at  TIMESTAMPTZ
+    rw_updated_at  TIMESTAMPTZ,
+    rw_sender_name TEXT
 )
 LANGUAGE plpgsql
 STABLE
+SECURITY DEFINER
 AS $$
 BEGIN
     -- Validar membresía antes de retornar datos
@@ -274,8 +278,10 @@ BEGIN
            m.rw_is_deleted,
            m.rw_edited_at,
            m.rw_created_at,
-           m.rw_updated_at
+           m.rw_updated_at,
+           COALESCE(u.rw_full_name, u.rw_username, 'Usuario')::TEXT AS rw_sender_name
     FROM   rw_messages m
+    LEFT JOIN rw_users u ON u.rw_id = m.rw_sender_id
     WHERE  m.rw_channel_id = p_channel_id
       AND  m.rw_is_deleted = false
       -- Keyset pagination: avanzar más allá del cursor

@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     div.innerHTML = `
       <div class="msg-header">
-        <span class="sender">${isOwn ? '' : (msg.sender_id?.substring(0, 8) || '?')}</span>
+        <span class="sender">${isOwn ? '' : (escapeHtml(msg.sender_name) || msg.sender_id?.substring(0, 8) || '?')}</span>
         <span class="time">${time}</span>
       </div>
       <div class="content">${msg.is_deleted ? I18n.t('chat.deleted') : escapeHtml(msg.content)}</div>
